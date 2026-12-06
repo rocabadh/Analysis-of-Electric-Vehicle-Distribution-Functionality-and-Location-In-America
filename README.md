@@ -75,9 +75,9 @@ The analysis examined vehicle registrations across **39 Washington State countie
 
 To evaluate this relationship, the ratio of electric vehicles to hybrid vehicles was calculated for each county:
 
-\[
+$$
 \text{EV-to-Hybrid Ratio}=\frac{\text{Electric Vehicles}}{\text{Hybrid Vehicles}}
-\]
+$$
 
 A ratio greater than 1 indicates that a county has more electric vehicles than hybrid vehicles, while a ratio below 1 indicates the opposite. Population density (people per square mile) was then compared against this ratio using linear regression.
 
@@ -165,7 +165,7 @@ Chi-Square Decision: Reject Null Hypothesis: Bin counts for top 5 models differ 
 * **Key Takeaway:** Driving range is a major factor behind EV adoption in Washington State. Vehicles offering more than 200 miles per charge make up the majority of the most popular models on the road.
 
 ## Individual Reflection
-### Diego Rocabado's Reflection
+### Reflection: Diego Rocabado
 #### Process, Surprises, Lessons Learned
 While working on the project, I was tasked with solving question 2 of our team’s analysis of the car dataset. Throughout the process, I enjoyed connecting statistical testing with real-world registration data. Before performing the analysis, I was expecting that the popular vehicle models would have a higher average electric range compared to lower popularity models. After performing the t-test and chi-square test, I found that there was statistical evidence that supported my assumption. The top five popular models had an average of about 177.3 miles of electric range compared to around 61.9 miles of electric range for the other models. I also learned that over 61.8% of the vehicles in the top five models fell into the >200 mile bin.
 
@@ -178,6 +178,14 @@ Reflecting on my growth from the start of the semester, I feel confident coding 
 
 #### Feedback on the Assignment and Course Preparation
 The phase structure of the project along with the prior lectures and assignments gave me a solid foundation in completing this project. My foundation in hypothesis tests, working with arrays, working with dataframes, and generating plots was vital in my ability to complete this project. Having clear expectations for each phase kept the project organized and manageable along with other coursework. Having a lecture on proper README formatting would make it easier to create a report that meets the expectations of the instructor.
+
+### Reflection: Drew Cutright
+
+#### Learning from Process 
+Overall, this group of final assignments helped me move from simply understanding datasets, statistics, and the code that supports them to being able to use these Python tools. I was surprised that the questions we formed are not necessarily helpful or possible to answer in their current form. I really had to learn how to move from understanding a dataset to asking a useful question based on the data types. For instance, I found that comparing the two EV and Hybrid data sets to each other using a T-test did not tell me anything, because the two data sets were not on the same scale. If I could do this again, I would definitely take more time to understand the validity of these statistical analyses. It seems that there are conditions for some statistical analyses, for instance, whether the two sets of data are normalized or not. I would like to check these to gain a better understanding of the statistical packages in Python.
+
+#### Growth and Course Evaluation 
+I came into this course with an understanding of coding and numeric algorithms from a previous math class. We used MATLAB in that course, so it was nice to transition to a different coding language. I definitely obtained a more robust understanding of statistics and how to implement statistical tools in a data set. It was especially helpful to learn and use Python because of its prevalence in other fields and job applications. I have already used it to simulate and optimize a trebuchet concept. My study and work habits have changed in that I complete large projects much before they are due. I am glad that this project was sectioned into four major parts, as that was helpful in establishing benchmarks throughout the semester. As for constructive feedback, I would suggest avoiding running the code step by step in the debugger during lecture, as it is hard to read and follow. It would be easier if the professor explained it with pictures and the commands, inputs, and outputs in a text box. 
 
 ## References
 
