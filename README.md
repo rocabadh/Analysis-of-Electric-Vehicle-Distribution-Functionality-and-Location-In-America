@@ -66,6 +66,65 @@ Our final point is to assess the relationship between the vehicle’s CAFV eligi
 - **Plots:** A histogram of number of vehicles with CAFV status vs. county of registration.
 
 ## Results: 
+
+### Question 1: Electric Vehicle Type vs. Population Density
+
+#### Data Analysis
+
+The analysis examined vehicle registrations across **39 Washington State counties** to determine whether population density is related to the distribution of electric and hybrid vehicles. The hypothesis was that electric vehicles would be more common relative to hybrid vehicles in densely populated counties, while hybrid vehicles would be more common in less populated, rural counties.
+
+To evaluate this relationship, the ratio of electric vehicles to hybrid vehicles was calculated for each county:
+
+\[
+\text{EV-to-Hybrid Ratio}=\frac{\text{Electric Vehicles}}{\text{Hybrid Vehicles}}
+\]
+
+A ratio greater than 1 indicates that a county has more electric vehicles than hybrid vehicles, while a ratio below 1 indicates the opposite. Population density (people per square mile) was then compared against this ratio using linear regression.
+
+#### Command-Line Output (`Question_1.py`)
+
+```text
+---- Linear Regression Results ----
+
+Slope: 0.0012615133535904465
+Intercept: 2.9654202465891975
+
+Correlation coefficient: 0.4104009918668455
+R-squared: 0.16842897412529056
+
+T-statistic: 2.7375344253559435
+P-value (positive slope): 0.004729466109317548
+
+There is a statistically significant positive relationship.
+```
+
+#### Statistical Results
+
+- **Positive Slope (0.00126):** The regression produced a positive slope, indicating that the electric-to-hybrid vehicle ratio generally increases as population density increases.
+- **Correlation Coefficient (r = 0.4104):** There is a moderate positive correlation between population density and the EV-to-hybrid ratio.
+- **R-squared (0.1684):** Population density explains approximately 16.84% of the variation in the EV-to-hybrid ratio. This suggests that other factors also contribute substantially to the distribution of vehicle types.
+- **T-statistic (2.7375):** The positive t-statistic provides evidence that the relationship has a positive direction.
+- **P-value (0.00473):** The p-value is below the significance level of `α = 0.05`, indicating that the positive relationship is statistically significant.
+
+#### Question 1 Plots
+
+![Population Density vs. EV-to-Hybrid Ratio](Question%20Answers/q1_ev_hybrid_ratio.png)
+- **Population Density vs. EV-to-Hybrid Ratio:** A scatter plot comparing population density against the ratio of electric vehicles to hybrid vehicles across all 39 counties. The linear regression line illustrates the overall positive relationship.
+
+![Electric vs. Hybrid Vehicle Counts](Question%20Answers/q1_vehicle_comparison.png)
+- **Electric vs. Hybrid Vehicle Counts:** A comparison of total electric and hybrid vehicle registrations across the 10 most densely populated counties, ordered from highest to lowest population density.
+
+### Question 1: Electric Vehicle Type vs. Population Density
+
+- **Higher Population Density Is Associated with a Higher EV-to-Hybrid Ratio:** The linear regression produced a positive slope of `0.00126`, suggesting that electric vehicles become more common relative to hybrid vehicles as population density increases. This supports our original hypothesis that densely populated areas tend to favor electric vehicles over hybrids.
+
+- **The Relationship Is Statistically Significant:** The one-sided t-test produced a t-statistic of `2.7375` and a p-value of `0.00473`. Since the p-value is below our significance level of `α = 0.05`, we reject the null hypothesis and conclude that there is statistically significant evidence of a positive relationship between population density and the EV-to-hybrid ratio.
+
+- **Population Density Is Not the Only Influencing Factor:** Despite the statistically significant relationship, the correlation coefficient of `0.4104` indicates only a moderate correlation. Additionally, the R-squared value of `0.1684` means that population density accounts for approximately 16.84% of the variation in the vehicle ratio. This suggests that other factors, such as income, charging infrastructure, commuting distances, and vehicle availability, may also influence vehicle preferences.
+
+- **Key Takeaway:** Our results support the hypothesis that electric vehicles are more common relative to hybrid vehicles in areas with higher population densities. Conversely, less densely populated counties generally have lower EV-to-hybrid ratios. However, population density alone does not explain most of the variation in vehicle distribution, suggesting that other geographic and socioeconomic factors also influence vehicle adoption.
+
+
 ### Question 2: Model Popularity vs. Rated Electric Range
 #### Data Filtering Note
 Out of 300,142 total vehicle registrations in `Data/export.csv`, 197,085 records had an `Electric Range` of `0` miles (the Washington State DOL stopped recording EPA range estimates for newer BEV models). Filtering to `Electric Range > 0` yielded **103,022 vehicles** with verified rated electric ranges (`38,726` in the Top 5 models and `64,296` in all other models).
@@ -105,7 +164,20 @@ Chi-Square Decision: Reject Null Hypothesis: Bin counts for top 5 models differ 
 * **Buyers Strongly Prefer Long-Range EVs:** The chi-square test across range categories also gave a p-value well below $\alpha = 0.05$ ($\chi^2 = 24,931.20, p < 0.0001$), so we **reject the null hypothesis** that range and popularity are unrelated. Over **61.8%** of top-five vehicles fall into the **Long Range (>200 miles)** category, whereas **75.1%** of all other vehicles are **Short Range (<50 miles)** plug-in hybrids.
 * **Key Takeaway:** Driving range is a major factor behind EV adoption in Washington State. Vehicles offering more than 200 miles per charge make up the majority of the most popular models on the road.
 
-## Actions that need to be completed:
+## Individual Reflection
+### Diego Rocabado's Reflection
+#### Process, Surprises, Lessons Learned
+While working on the project, I was tasked with solving question 2 of our team’s analysis of the car dataset. Throughout the process, I enjoyed connecting statistical testing with real-world registration data. Before performing the analysis, I was expecting that the popular vehicle models would have a higher average electric range compared to lower popularity models. After performing the t-test and chi-square test, I found that there was statistical evidence that supported my assumption. The top five popular models had an average of about 177.3 miles of electric range compared to around 61.9 miles of electric range for the other models. I also learned that over 61.8% of the vehicles in the top five models fell into the >200 mile bin.
+
+I was surprised by the amount of data cleaning that needed to be applied to the dataset. Out of 300,142 total registrations, 197,085 entries had an electric range of 0 miles due to EPA values not being recorded for newer models. I had to filter each electric range entry and keep the entries that had an electric range bigger than zero. After applying the filter, I was left with 103,022 verified records. After looking at the range bins, I learned that PHEVs and older models were responsible for shaping the <50 mile category outside the top five models. This taught me that creating the statistical question is only half the problem and that understanding how real-world data is collected, recorded, and missing determines what conclusions are valid.
+
+If I were doing this project again, I would discuss with my teammates and standardize the file paths and repository structure at an earlier point within the project. Additionally, I would utilize vectorized pandas filtering instead of applying a loop that goes through each unique model at a time, which would make my code faster and look cleaner.
+
+#### Growth Over the Project and Semester
+Reflecting on my growth from the start of the semester, I feel confident coding in Python and utilizing Python packages like pandas, numpy, matplotlib, and scipy.stats. Additionally, I feel confident using Python to move from raw data to hypothesis tests and clear visualizations. I also have learned how to coordinate with team members to use Github branches and keep documentation in sync with code updates. I am very happy with my growth over the semester, along with my growth in skills like coding and statistical analysis. My work habits have improved since the start of the semester. Breaking a larger project into phases helped me pace my work rather than leaving everything to the end. It also helped me not feel overwhelmed when thinking about the workload of the overall project.
+
+#### Feedback on the Assignment and Course Preparation
+The phase structure of the project along with the prior lectures and assignments gave me a solid foundation in completing this project. My foundation in hypothesis tests, working with arrays, working with dataframes, and generating plots was vital in my ability to complete this project. Having clear expectations for each phase kept the project organized and manageable along with other coursework. Having a lecture on proper README formatting would make it easier to create a report that meets the expectations of the instructor.
 
 ## References
 
