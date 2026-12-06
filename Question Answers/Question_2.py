@@ -9,7 +9,7 @@ from scipy.stats import chisquare, ttest_ind
 def main():
 
     #Relative file path
-    path="../Data/export.csv"
+    path="../Data/car_data.csv"
 
     #Load dataset into a dataframe
     df=pd.read_csv(path)

@@ -25,8 +25,8 @@ from scipy.stats import chi2_contingency
 
 # Import population data and vehicle data
 
-vehicle_data_source = '../Analysis-of-Electric-Vehicle-Distribution-Functionality-and-Location-In-America/data/car_data.csv'
-population_data_source = '../Analysis-of-Electric-Vehicle-Distribution-Functionality-and-Location-In-America/data/pop_dens_county.csv'
+vehicle_data_source = '../Data/car_data.csv'
+population_data_source = '../Data/pop_dens_county.csv'
 
 # Create data frames for both data sets
 vehicle_data_frame = pd.read_csv(vehicle_data_source)
