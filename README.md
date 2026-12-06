@@ -66,6 +66,65 @@ Our final point is to assess the relationship between the vehicle’s CAFV eligi
 - **Plots:** A histogram of number of vehicles with CAFV status vs. county of registration.
 
 ## Results: 
+
+### Question 1: Electric Vehicle Type vs. Population Density
+
+#### Data Analysis
+
+The analysis examined vehicle registrations across **39 Washington State counties** to determine whether population density is related to the distribution of electric and hybrid vehicles. The hypothesis was that electric vehicles would be more common relative to hybrid vehicles in densely populated counties, while hybrid vehicles would be more common in less populated, rural counties.
+
+To evaluate this relationship, the ratio of electric vehicles to hybrid vehicles was calculated for each county:
+
+\[
+\text{EV-to-Hybrid Ratio}=\frac{\text{Electric Vehicles}}{\text{Hybrid Vehicles}}
+\]
+
+A ratio greater than 1 indicates that a county has more electric vehicles than hybrid vehicles, while a ratio below 1 indicates the opposite. Population density (people per square mile) was then compared against this ratio using linear regression.
+
+#### Command-Line Output (`Question_1.py`)
+
+```text
+---- Linear Regression Results ----
+
+Slope: 0.0012615133535904465
+Intercept: 2.9654202465891975
+
+Correlation coefficient: 0.4104009918668455
+R-squared: 0.16842897412529056
+
+T-statistic: 2.7375344253559435
+P-value (positive slope): 0.004729466109317548
+
+There is a statistically significant positive relationship.
+```
+
+#### Statistical Results
+
+- **Positive Slope (0.00126):** The regression produced a positive slope, indicating that the electric-to-hybrid vehicle ratio generally increases as population density increases.
+- **Correlation Coefficient (r = 0.4104):** There is a moderate positive correlation between population density and the EV-to-hybrid ratio.
+- **R-squared (0.1684):** Population density explains approximately 16.84% of the variation in the EV-to-hybrid ratio. This suggests that other factors also contribute substantially to the distribution of vehicle types.
+- **T-statistic (2.7375):** The positive t-statistic provides evidence that the relationship has a positive direction.
+- **P-value (0.00473):** The p-value is below the significance level of `α = 0.05`, indicating that the positive relationship is statistically significant.
+
+#### Question 1 Plots
+
+![Population Density vs. EV-to-Hybrid Ratio](Question%20Answers/q1_ev_hybrid_ratio.png)
+- **Population Density vs. EV-to-Hybrid Ratio:** A scatter plot comparing population density against the ratio of electric vehicles to hybrid vehicles across all 39 counties. The linear regression line illustrates the overall positive relationship.
+
+![Electric vs. Hybrid Vehicle Counts](Question%20Answers/q1_vehicle_comparison.png)
+- **Electric vs. Hybrid Vehicle Counts:** A comparison of total electric and hybrid vehicle registrations across the 10 most densely populated counties, ordered from highest to lowest population density.
+
+### Question 1: Electric Vehicle Type vs. Population Density
+
+- **Higher Population Density Is Associated with a Higher EV-to-Hybrid Ratio:** The linear regression produced a positive slope of `0.00126`, suggesting that electric vehicles become more common relative to hybrid vehicles as population density increases. This supports our original hypothesis that densely populated areas tend to favor electric vehicles over hybrids.
+
+- **The Relationship Is Statistically Significant:** The one-sided t-test produced a t-statistic of `2.7375` and a p-value of `0.00473`. Since the p-value is below our significance level of `α = 0.05`, we reject the null hypothesis and conclude that there is statistically significant evidence of a positive relationship between population density and the EV-to-hybrid ratio.
+
+- **Population Density Is Not the Only Influencing Factor:** Despite the statistically significant relationship, the correlation coefficient of `0.4104` indicates only a moderate correlation. Additionally, the R-squared value of `0.1684` means that population density accounts for approximately 16.84% of the variation in the vehicle ratio. This suggests that other factors, such as income, charging infrastructure, commuting distances, and vehicle availability, may also influence vehicle preferences.
+
+- **Key Takeaway:** Our results support the hypothesis that electric vehicles are more common relative to hybrid vehicles in areas with higher population densities. Conversely, less densely populated counties generally have lower EV-to-hybrid ratios. However, population density alone does not explain most of the variation in vehicle distribution, suggesting that other geographic and socioeconomic factors also influence vehicle adoption.
+
+
 ### Question 2: Model Popularity vs. Rated Electric Range
 #### Data Filtering Note
 Out of 300,142 total vehicle registrations in `Data/export.csv`, 197,085 records had an `Electric Range` of `0` miles (the Washington State DOL stopped recording EPA range estimates for newer BEV models). Filtering to `Electric Range > 0` yielded **103,022 vehicles** with verified rated electric ranges (`38,726` in the Top 5 models and `64,296` in all other models).
