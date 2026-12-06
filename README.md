@@ -164,7 +164,20 @@ Chi-Square Decision: Reject Null Hypothesis: Bin counts for top 5 models differ 
 * **Buyers Strongly Prefer Long-Range EVs:** The chi-square test across range categories also gave a p-value well below $\alpha = 0.05$ ($\chi^2 = 24,931.20, p < 0.0001$), so we **reject the null hypothesis** that range and popularity are unrelated. Over **61.8%** of top-five vehicles fall into the **Long Range (>200 miles)** category, whereas **75.1%** of all other vehicles are **Short Range (<50 miles)** plug-in hybrids.
 * **Key Takeaway:** Driving range is a major factor behind EV adoption in Washington State. Vehicles offering more than 200 miles per charge make up the majority of the most popular models on the road.
 
-## Actions that need to be completed:
+## Individual Reflection
+### Diego Rocabado's Reflection
+#### Process, Surprises, Lessons Learned
+While working on the project, I was tasked with solving question 2 of our team’s analysis of the car dataset. Throughout the process, I enjoyed connecting statistical testing with real-world registration data. Before performing the analysis, I was expecting that the popular vehicle models would have a higher average electric range compared to lower popularity models. After performing the t-test and chi-square test, I found that there was statistical evidence that supported my assumption. The top five popular models had an average of about 177.3 miles of electric range compared to around 61.9 miles of electric range for the other models. I also learned that over 61.8% of the vehicles in the top five models fell into the >200 mile bin.
+
+I was surprised by the amount of data cleaning that needed to be applied to the dataset. Out of 300,142 total registrations, 197,085 entries had an electric range of 0 miles due to EPA values not being recorded for newer models. I had to filter each electric range entry and keep the entries that had an electric range bigger than zero. After applying the filter, I was left with 103,022 verified records. After looking at the range bins, I learned that PHEVs and older models were responsible for shaping the <50 mile category outside the top five models. This taught me that creating the statistical question is only half the problem and that understanding how real-world data is collected, recorded, and missing determines what conclusions are valid.
+
+If I were doing this project again, I would discuss with my teammates and standardize the file paths and repository structure at an earlier point within the project. Additionally, I would utilize vectorized pandas filtering instead of applying a loop that goes through each unique model at a time, which would make my code faster and look cleaner.
+
+#### Growth Over the Project and Semester
+Reflecting on my growth from the start of the semester, I feel confident coding in Python and utilizing Python packages like pandas, numpy, matplotlib, and scipy.stats. Additionally, I feel confident using Python to move from raw data to hypothesis tests and clear visualizations. I also have learned how to coordinate with team members to use Github branches and keep documentation in sync with code updates. I am very happy with my growth over the semester, along with my growth in skills like coding and statistical analysis. My work habits have improved since the start of the semester. Breaking a larger project into phases helped me pace my work rather than leaving everything to the end. It also helped me not feel overwhelmed when thinking about the workload of the overall project.
+
+#### Feedback on the Assignment and Course Preparation
+The phase structure of the project along with the prior lectures and assignments gave me a solid foundation in completing this project. My foundation in hypothesis tests, working with arrays, working with dataframes, and generating plots was vital in my ability to complete this project. Having clear expectations for each phase kept the project organized and manageable along with other coursework. Having a lecture on proper README formatting would make it easier to create a report that meets the expectations of the instructor.
 
 ## References
 
