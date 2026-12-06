@@ -90,9 +90,6 @@ Chi-Square Statistic: 24931.197139234486
 Chi-Square P-Value: 0.0
 Chi-Square Decision: Reject Null Hypothesis: Bin counts for top 5 models differ from expected
 ```
-#### Question 1 Script & Artifacts
-
-
 
 #### Question 2 Script & Artifacts
 - **Python Script:** [`Question Answers/Question_2.py`](Question%20Answers/Question_2.py)
