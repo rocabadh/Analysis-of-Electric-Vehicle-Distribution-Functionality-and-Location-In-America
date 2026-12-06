@@ -9,7 +9,7 @@ from scipy.stats import chisquare, ttest_ind
 def main():
 
     #Relative file path
-    path="../Data/car_data.csv"
+    path="../data/car_data.csv"
 
     #Load dataset into a dataframe
     df=pd.read_csv(path)
@@ -91,8 +91,7 @@ def main():
     plt.ylabel("Probability Density")
     plt.title("Normalized Distribution of Rated Electric Range")
     plt.legend()
-    plt.savefig("q2_range_histogram.png")
-
+    
     #plot Group Bar Chart of Range Bins
     top_5_pct=(observed_count/len(top_5_range))*100
     other_pct=(other_counts/len(other_range))*100
@@ -106,7 +105,6 @@ def main():
     plt.ylabel("Percentage of Vehicles (%)")
     plt.title("EV Range Bin Distribution: Top 5 Models vs. Other Models")
     plt.legend()
-    plt.savefig("q2_range_bins_bar.png")
 
     #Print values from the analysis 
     print("----Top 5 Most Popular EV Models----")
