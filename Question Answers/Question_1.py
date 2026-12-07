@@ -1,5 +1,4 @@
-
-################################################
+################################################################################################################################
 # Question 1
 # ENGR 315
 # Drew Cutright
@@ -14,7 +13,7 @@
 # We suspect that plug in hybrids will be more common in areas with lower population density, and 
 # electric vehicles will be more common in areas with higher population density.
 #
-###############################################
+################################################################################################################################
 
 # Import packages
 import scipy as sp
@@ -25,8 +24,8 @@ from scipy.stats import chi2_contingency
 
 # Import population data and vehicle data
 
-vehicle_data_source = '../Analysis-of-Electric-Vehicle-Distribution-Functionality-and-Location-In-America/data/car_data.csv'
-population_data_source = '../Analysis-of-Electric-Vehicle-Distribution-Functionality-and-Location-In-America/data/pop_dens_county.csv'
+vehicle_data_source = '../data/car_data.csv'
+population_data_source = '../data/pop_dens_county.csv'
 
 # Create data frames for both data sets
 vehicle_data_frame = pd.read_csv(vehicle_data_source)
@@ -101,9 +100,9 @@ plt.figure(figsize=(12, 6))
 plt.plot(x, y1, marker='o', label='Electric Vehicles')
 plt.plot(x, y2, marker='s', label='Hybrid Vehicles')
 
-plt.xlabel('County wrt to decreasing population density')
+plt.xlabel('County (in order of decreasing population density)')
 plt.ylabel('Number of Vehicles')
-plt.title('Comparison of Two Data Sets')
+plt.title('Vehicle Count to Population Density')
 plt.xticks(rotation=45, ha='right')
 plt.legend()
 plt.grid(True, alpha=0.3)

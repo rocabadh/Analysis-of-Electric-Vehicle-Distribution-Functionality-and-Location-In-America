@@ -143,8 +143,8 @@ def CAFV_plot(cafv_per_county):     #plot horizontal bar chart of CAFV counts by
 def main():
 
     #Relative file path
-    path1="../Data/car_data.csv"
-    path2="../Data/pop_dens_county.csv"
+    path1="../data/car_data.csv"
+    path2="../data/pop_dens_county.csv"
 
     #Load datasets into dataframes
     car_df=pd.read_csv(path1)
