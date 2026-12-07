@@ -187,7 +187,8 @@ def main():
     #visual confirmation of t-test results
     print(cafv_eligible['Model Year'].mean())
     print(cafv_not_eligible['Model Year'].mean())
-
+    #since the not eligible group has a newer average model year, and the variance of the eligible group is much larger,
+    # it seems that older cars are more likely to be CAFV eligible because the coniditons for CAFV eligibility require time to meet. 
 
 
     pop_dens_plot(pop_dens_df)
