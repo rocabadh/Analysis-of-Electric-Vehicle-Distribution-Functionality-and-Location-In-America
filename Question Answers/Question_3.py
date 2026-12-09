@@ -56,24 +56,12 @@ def CAFV_count(car_elig_df):
     return cafv_per_county, car_per_county
 
 
-def chi2_test(cafv_per_county, pop_dens_df, car_per_county):
+def chi2_test(cafv_per_county, pop_dens_df):
 
 
-    #contingency table type chi2 test, may be needed instead of regular chi2
-    #I'm not sure which one to use based on the data nor how to properly implement it
-
-    """     Converts the CAFV counts to a percentage of the total cars in that county
-    merge1 = pd.merge(cafv_per_county, car_per_county, left_on='County', right_on='County', how='inner')
-    merge1['CAFV_Count'] = merge1['CAFV_Count'] / merge1['Total_cars']
-    cafv_per_county = merge1
-    print("CAFV per county:")
-    print(cafv_per_county)
-
-    """
 
     #merge the two dataframes on the county name so that we can compare the CAFV counts to the population density of each county
     merged = pd.merge(cafv_per_county, pop_dens_df, left_on='County', right_on='County Name', how='inner').drop(columns=['County Name'])
-    #merged["Population Density 2026"] = merged["Population Density 2026"].fillna(0)
 
 
     total_cafv = merged['CAFV_Count'].sum()     #get the total of cars with CAFV eligibility in Washington
@@ -81,9 +69,14 @@ def chi2_test(cafv_per_county, pop_dens_df, car_per_county):
 
 
     #calculate the expected number of CAFV eligible cars in each county based on the population density of that county
-    merged["Expected_CAFV"] = total_cafv * (merged["Population Density 2026"] / total_pop_dens) 
+    #merged["Expected_CAFV"] = total_cafv * (merged["Population Density 2026"] / total_pop_dens) 
     observed = merged['CAFV_Count']
-    expected = merged['Expected_CAFV']
+    #expected = merged['Expected_CAFV']
+
+
+    #population density scaled to match cafv counts
+    expected = (merged['Population Density 2026'] / (77361/984275))     #scale the population density to match the total number of CAFV eligible cars in Washington
+
 
     chi2_stat, chi_p_value = chisquare(observed, f_exp=expected)        #calculate the chi2
 
@@ -99,7 +92,7 @@ def t_test(cafv_eligible, cafv_not_eligible):
     elig_var = np.var(cafv_eligible['Model Year'])
     nonelig_var = np.var(cafv_not_eligible['Model Year'])
 
-    if elig_var/nonelig_var > 4 or nonelig_var/elig_var > 4:    #determine which type
+    if elig_var/nonelig_var > 4 or nonelig_var/elig_var > 4:    #determine which type of variance
         var_equal = False
     else:
         var_equal = True
@@ -113,8 +106,12 @@ def t_test(cafv_eligible, cafv_not_eligible):
 
 def pop_dens_plot(pop_dens_df):     #plot horizontal bar chart of population density by county
 
-    #plt.figure(figsize=(14, 6))
-    plt.barh(pop_dens_df["County Name"], pop_dens_df["Population Density 2026"], edgecolor="black")
+
+    pop_sorted = pop_dens_df.sort_values('Population Density 2026', ascending=False).head(15).iloc[::-1]  #sort the dataframe by population density to make the bar chart easier to read
+
+    plt.figure(figsize=(10, 6))
+    bars = plt.barh(pop_sorted["County Name"], pop_sorted["Population Density 2026"], edgecolor="black")
+    plt.bar_label(bars, padding=4)
     plt.xlabel("Population Density 2026")
     plt.ylabel("County")
     plt.title("Population Density by County (2026)")
@@ -127,8 +124,11 @@ def pop_dens_plot(pop_dens_df):     #plot horizontal bar chart of population den
 
 def CAFV_plot(cafv_per_county):     #plot horizontal bar chart of CAFV counts by county   #add the number at the top of the bars?
 
-    #plt.figure(figsize=(14, 6))
-    plt.barh(cafv_per_county["County"], cafv_per_county["CAFV_Count"], edgecolor="black")
+    cafv_sorted = cafv_per_county.sort_values('CAFV_Count', ascending=False).head(15).iloc[::-1]  #sort the dataframe by CAFV count to make the bar chart easier to read
+
+    plt.figure(figsize=(10, 6))
+    bars = plt.barh(cafv_sorted["County"], cafv_sorted["CAFV_Count"], edgecolor="black")
+    plt.bar_label(bars, padding=4)
     plt.xlabel("CAFV Count")
     plt.ylabel("County")
     plt.title("CAFV Eligibility by County")
@@ -158,23 +158,23 @@ def main():
     a = 0.05
 
 
-    chi2_stat, chi_p_value, merged = chi2_test(cafv_per_county, pop_dens_df, car_per_county)
+    chi2_stat, chi_p_value, merged = chi2_test(cafv_per_county, pop_dens_df)
     
     print(f"Chi-Square Test P-Value: {chi_p_value}")
 
     if chi_p_value < a:
-        print("Reject the null hypothesis: There is a significant association between CAFV eligibility and population density.")
+        print("Reject the null hypothesis: There is a significant association between CAFV eligibility and population density.\n")
     else:
-        print("Fail to reject the null hypothesis: There is no significant association between CAFV eligibility and population density.")
+        print("Fail to reject the null hypothesis: There is no significant association between CAFV eligibility and population density.\n")
 
 
     t_stat, t_p_value = t_test(cafv_eligible, cafv_not_eligible)
     print(f"T-Test P-Value: {t_p_value}")
 
     if t_p_value < a:
-        print("Reject the null hypothesis: There is a significant difference in model years between CAFV eligible and non-eligible cars.")
+        print("Reject the null hypothesis: There is a significant difference in model years between CAFV eligible and non-eligible cars.\n")
     else:
-        print("Fail to reject the null hypothesis: There is no significant difference in model years between CAFV eligible and non-eligible cars.")
+        print("Fail to reject the null hypothesis: There is no significant difference in model years between CAFV eligible and non-eligible cars.\n")
 
 
     #for debugging
@@ -185,10 +185,11 @@ def main():
 
 
     #visual confirmation of t-test results
-    print(cafv_eligible['Model Year'].mean())
-    print(cafv_not_eligible['Model Year'].mean())
+    print(f"Average eligible year {cafv_eligible['Model Year'].mean():.2f} std: {cafv_eligible['Model Year'].std():.2f}")
+    print(f"Average non-eligible year {cafv_not_eligible['Model Year'].mean():.2f} std: {cafv_not_eligible['Model Year'].std():.2f}")
     #since the not eligible group has a newer average model year, and the variance of the eligible group is much larger,
     # it seems that older cars are more likely to be CAFV eligible because the coniditons for CAFV eligibility require time to meet. 
+
 
 
     pop_dens_plot(pop_dens_df)
