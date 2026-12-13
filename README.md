@@ -170,7 +170,7 @@ In order to test our hypotheses, a Chi-2 test was performed comparing CAFV eligi
 
 Chi Squared:
 $$
-{χ^2}=\frac{(\text{Observed - Expected})^2}{\text{Expected}}
+{\chi^2}=\frac{(\text{Observed - Expected})^2}{\text{Expected}}
 $$
 T-Test:
 $$
