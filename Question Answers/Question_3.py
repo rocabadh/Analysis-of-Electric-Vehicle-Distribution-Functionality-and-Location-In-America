@@ -159,7 +159,7 @@ def main():
 
 
     chi2_stat, chi_p_value, merged = chi2_test(cafv_per_county, pop_dens_df)
-    
+    print(f"Chi2-Square Test Chi2_stat: {chi2_stat}")
     print(f"Chi-Square Test P-Value: {chi_p_value}")
 
     if chi_p_value < a:
@@ -169,6 +169,7 @@ def main():
 
 
     t_stat, t_p_value = t_test(cafv_eligible, cafv_not_eligible)
+    print(f"T-Test T-Stat: {t_stat}")
     print(f"T-Test P-Value: {t_p_value}")
 
     if t_p_value < a:

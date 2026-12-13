@@ -158,11 +158,82 @@ Chi-Square Decision: Reject Null Hypothesis: Bin counts for top 5 models differ 
 
 ![EV Range Bin Distribution: Top 5 Models vs. Other Models](Question%20Answers/q2_range_bins_bar.png)
 
+
+
+### Question 3: CAFV Eligibility Distribution Across Counties
+
+#### Data Analysis
+
+For Question 3, vehicle registrations across **39 Washington State counties** were analyzed to determine whether there is a correlation between the number of CAFV eligible vehicles and population density. Our hypothesis was that people in denser areas would be more likely to buy electric cars with a certification related to environmental friendliness. Secondly, analysis was performed comparing vehicle year to CAFV eligibility to determine if newer or older cars were more likely to be CAFV eligible. Our hypothesis was that newer cars would be designed with environmental impact in mind and as a result would be more likely to be CAFV eligible. 
+
+In order to test our hypotheses, a Chi-2 test was performed comparing CAFV eligibilty to population density, and a two sided independent T-Test was performed using vehicle year and CAFV eligibility status.
+
+Chi Squared:
+$$
+{χ^2}=\frac{(\text{Observed - Expected})^2}{\text{Expected}}
+$$
+T-Test:
+$$
+\text{t}=\frac{{\bar{x}_1 - \bar{x}_2}}{{S_p}\sqrt{\frac{1}{n_1} + \frac{1}{n_2}}}
+$$
+
+For the Chi2 test, a P-Value < 0.05 indicated that the distribution of CAFV eligible vehicles was related to the population distribution.
+For the T-Test a P-Value < 0.05 indicated that there was a difference in the year of CAFV eligible vehicles vs. non-eligible vehicles.
+
+
+#### Command-Line Output (`Question_3.py`)
+
+```text
+---- Code Results ----
+
+Chi2-Square Test Chi2_stat: 50142.132682781456
+Chi-Square Test P-Value: 0.0
+
+Reject the null hypothesis: There is a significant association between CAFV eligibility and population density.
+
+T-Test T-Stat: -338.84987915692346
+T-Test P-Value: 0.0
+
+Reject the null hypothesis: There is a significant difference in model years between CAFV eligible and non-eligible cars.
+
+Average eligible year 2019.66 std: 3.68
+Average non-eligible year 2023.36 std: 2.13
+```
+
+#### Statistical Results
+
+* **Chi Squared P-Value (0):** P-Value less than $\alpha = 0.05$, null hypothesis rejected
+* **T-Test P-Value (0):** P-Value less than $\alpha = 0.05$, null hypothesis rejected
+* **Average Eligible Year (2019.66):** The average year of eligible cars was 2019.66 with a standard deviation of 3.68
+* **Average Non-Eligible Year (2023.36):** The average year of non-eligible cars was 2023.36 with a standard deviation of 2.13
+
+
+#### Question 3 Plots
+
+![Population Density vs. County](Question%20Answers/pop_dens_by_county.png)
+**Population Density vs. County:** A horizontal bar graph showing the population density for each county.
+
+![CAFV Eligibility vs. County](Question%20Answers/CAFV_by_county.png)
+**CAFV Eligibility vs. County:** A horizontal bar graph showing the number of CAFV eligible vehicles in each county.
+
+
 ## Conclusions: 
+
+
 ### Question 2: Model Popularity vs. Rated Electric Range
 * **Popular EVs Have Much Longer Range:** The top five most popular EV models (`MODEL 3`, `LEAF`, `RAV4 PRIME (PHEV)`, `MODEL S`, and `BOLT EV`) average **177.3 miles** of rated electric range, nearly triple the **61.9-mile** average of all other models. Because the one-sided t-test gave a p-value well below $\alpha = 0.05$ ($t = 221.69, p < 0.0001$), we **reject the null hypothesis** and confirm that top-selling models have significantly higher electric range.
 * **Buyers Strongly Prefer Long-Range EVs:** The chi-square test across range categories also gave a p-value well below $\alpha = 0.05$ ($\chi^2 = 24,931.20, p < 0.0001$), so we **reject the null hypothesis** that range and popularity are unrelated. Over **61.8%** of top-five vehicles fall into the **Long Range (>200 miles)** category, whereas **75.1%** of all other vehicles are **Short Range (<50 miles)** plug-in hybrids.
 * **Key Takeaway:** Driving range is a major factor behind EV adoption in Washington State. Vehicles offering more than 200 miles per charge make up the majority of the most popular models on the road.
+
+### Question 3: CAFV Eligibility Distribution Across Counties
+* **Number of CAFV Vehicles is Connected to Population Density** The Chi squared test gave a P-Value smaller than python can display defaults to displaying 0. This means that the P-Value is significantly smaller than $\alpha = 0.05$, which means that we **reject the null hypothesis** of there being no correlation between the number of CAFV vehicles and population density.
+
+* **CAFV Eligibility Status is Strongly Correlated With Vehicle Year** The two sided independent T-Test also gave a P-Value so small that python displayed it as 0. This is much less than $\alpha = 0.05$, so the **null hypothesis is rejected**. This means that there is a very strong statistically significant correlation between a vehicles model year and its CAFV eligibility. 
+
+* **CAFV Eligible Vehicles Are Older** Looking further into the T-Test results reveals that the average year for the eligible vehicles was **2019.66** with a standard deviation of **3.68** while the ineligible vehicles had an average model year of **2023.36** and a standard deviation of **2.13**
+
+* **Key Takeaway:** yuh
+
 
 ## Individual Reflection
 ### Reflection: Diego Rocabado
@@ -186,6 +257,15 @@ Overall, this group of final assignments helped me move from simply understandin
 
 #### Growth and Course Evaluation 
 I came into this course with an understanding of coding and numeric algorithms from a previous math class. We used MATLAB in that course, so it was nice to transition to a different coding language. I definitely obtained a more robust understanding of statistics and how to implement statistical tools in a data set. It was especially helpful to learn and use Python because of its prevalence in other fields and job applications. I have already used it to simulate and optimize a trebuchet concept. My study and work habits have changed in that I complete large projects much before they are due. I am glad that this project was sectioned into four major parts, as that was helpful in establishing benchmarks throughout the semester. As for constructive feedback, I would suggest avoiding running the code step by step in the debugger during lecture, as it is hard to read and follow. It would be easier if the professor explained it with pictures and the commands, inputs, and outputs in a text box. 
+
+### Reflection: Kieran Tennyson
+
+#### Process
+
+#### Growth
+
+#### Feedback
+
 
 ## References
 
