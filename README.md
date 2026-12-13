@@ -169,10 +169,13 @@ For Question 3, vehicle registrations from across **39 Washington State counties
 In order to test our hypotheses, a Chi-2 test was performed comparing CAFV eligibilty to population density, and a two sided independent T-Test was performed using vehicle year and CAFV eligibility status.
 
 Chi Squared:
+
 $$
 {\chi^2}=\frac{(\text{Observed - Expected})^2}{\text{Expected}}
 $$
+
 T-Test:
+
 $$
 \text{t}=\frac{{\bar{x}_1 - \bar{x}_2}}{{S_p}\sqrt{\frac{1}{n_1} + \frac{1}{n_2}}}
 $$
