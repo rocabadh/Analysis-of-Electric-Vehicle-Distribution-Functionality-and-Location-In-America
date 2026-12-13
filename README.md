@@ -164,7 +164,7 @@ Chi-Square Decision: Reject Null Hypothesis: Bin counts for top 5 models differ 
 
 #### Data Analysis
 
-For Question 3, vehicle registrations across **39 Washington State counties** were analyzed to determine whether there is a correlation between the number of CAFV eligible vehicles and population density. Our hypothesis was that people in denser areas would be more likely to buy electric cars with a certification related to environmental friendliness. Secondly, analysis was performed comparing vehicle year to CAFV eligibility to determine if newer or older cars were more likely to be CAFV eligible. Our hypothesis was that newer cars would be designed with environmental impact in mind and as a result would be more likely to be CAFV eligible. 
+For Question 3, vehicle registrations from across **39 Washington State counties** were analyzed to determine whether there is a correlation between the number of CAFV eligible vehicles and population density. Our hypothesis was that people in denser areas would be more likely to buy electric cars with a certification related to environmental friendliness. Secondly, analysis was performed comparing vehicle year to CAFV eligibility to determine if newer or older cars were more likely to be CAFV eligible. Our hypothesis was that newer cars would be designed with environmental impact in mind and as a result would be more likely to be CAFV eligible. 
 
 In order to test our hypotheses, a Chi-2 test was performed comparing CAFV eligibilty to population density, and a two sided independent T-Test was performed using vehicle year and CAFV eligibility status.
 
@@ -226,13 +226,13 @@ Average non-eligible year 2023.36 std: 2.13
 * **Key Takeaway:** Driving range is a major factor behind EV adoption in Washington State. Vehicles offering more than 200 miles per charge make up the majority of the most popular models on the road.
 
 ### Question 3: CAFV Eligibility Distribution Across Counties
-* **Number of CAFV Vehicles is Connected to Population Density** The Chi squared test gave a P-Value smaller than python can display defaults to displaying 0. This means that the P-Value is significantly smaller than $\alpha = 0.05$, which means that we **reject the null hypothesis** of there being no correlation between the number of CAFV vehicles and population density.
+* **Number of CAFV Vehicles is Connected to Population Density** The Chi squared test gave a P-Value smaller than python can display defaults to displaying 0. This means that the P-Value is significantly smaller than $\alpha = 0.05$, which means that we **reject the null hypothesis** of there being no correlation between the number of CAFV vehicles and population density. This supports our initial hypothesis that there was a correlation between the number of CAFV vehicles and the population density of a county.
 
 * **CAFV Eligibility Status is Strongly Correlated With Vehicle Year** The two sided independent T-Test also gave a P-Value so small that python displayed it as 0. This is much less than $\alpha = 0.05$, so the **null hypothesis is rejected**. This means that there is a very strong statistically significant correlation between a vehicles model year and its CAFV eligibility. 
 
-* **CAFV Eligible Vehicles Are Older** Looking further into the T-Test results reveals that the average year for the eligible vehicles was **2019.66** with a standard deviation of **3.68** while the ineligible vehicles had an average model year of **2023.36** and a standard deviation of **2.13**
+* **CAFV Eligible Vehicles Are Older** Looking further into the T-Test results reveals that the average year for the eligible vehicles was **2019.66** with a standard deviation of **3.68** while the ineligible vehicles had an average model year of **2023.36** and a standard deviation of **2.13**. While we found that our initial hypothesis was supported by the data, this further analysis shows that our initial reasoning was flawed. In actuality, it is the older vehicles that are more likely to be CAFV eligible, not the newer vehicles. 
 
-* **Key Takeaway:** yuh
+* **Key Takeaway:** The key takeaway is that while CAFV eligibility is strongly correlated with population density and model year, that does not show the whole picture. There are many factors impacting these results and they are not all represented in our data. We are lacking an empirical reason for why the older vehicles are more likely to be CEFV eligible and our results from the Chi Squared test do not necessarily allow us to draw conclusions on our initial claim of environmental motivation. More data and research along with our current results would likely allow us to draw much more meaningful conclusions.
 
 
 ## Individual Reflection
@@ -260,12 +260,18 @@ I came into this course with an understanding of coding and numeric algorithms f
 
 ### Reflection: Kieran Tennyson
 
-#### Process
+#### Process and Learning
+For my part of the project I worked on Question 3 where I analyzed the vehicles with CEFV eligibility. In my initial approach to the question, I knew I would need to extract very specific parts of the entire dataset in order to perform the statistical tests. After doing so and starting on the function for the Chi2 test, I realized that I had not been nearly as careful as I needed to be when extracting and cleaning the data. This required me to research and learn new techniques for how to clean and sort data. Going back to the Chi2 test, I spent a very long time trying to get it to work. I do not have a background in statistics, so I spent many hours trying to find the right information for the Chi2 test, and many more trying to verify that I had done it correctly. Luckily, the T-Test went much smoother, it was simple to find the sets I was comparing, and determining what type of T-Test to use did not take too much research. 
 
-#### Growth
+I feel as though I learned a lot about the importance and methodology of cleaning data, while the vehicle registration dataset looked well put together at a glance, there was a lot of missing, incorrect, or irrelevant data included. I had to discover then deal with the fact that the dataset included many entries from outside Washington despite it being only for washington. I also had to account for NaN values or incorrect datatypes. This is something that I knew about, but had never seen on this scale before. I also advanced my knowledge of statistics through this project. I knew very little about T-Tests and Chi2 tests before this and in order to make sure they worked properly, I had to gain a much better understanding of what was happening inside the function.
 
-#### Feedback
+If I were to do this project again I would definitely spend a lot more time ensuring that the data I needed was properly cleaned and outputting exactly what I needed before I moved on to the statistical tests. Doing so would help me to avoid a lot of wasted time and confusion trying to get a function to work with the wrong type of data. I would also do more initial research into the types of statistical tests available. I believe I was able to get the Chi2 test to work properly in the end, but in hindsight, I believe there is likely a different type of test that would better suit my data and give more meaningful results.
 
+#### Course Growth
+Before taking this course I had already taken coding classes in the past as well as having experience with MATLAB and Arduino in my engineering courses. I thought I had a pretty decent understanding of the basics of Python, and at first it seemed that way. However, as we got deeper into the course I began encountering a deeper level of programming than I was familiar with and I believe that after completing assignments and projects I am now writing code at a much higher level than before. Dataframes were entirely new to me and I think they are a much more efficient way of sorting datasets than I had encountered previously. I also learned a lot about statistics, I still do not feel very knowledgeable, but I now understand how to implement multiple types of statistical tests as well has how to interpret their results.
+
+#### Feedback on Assignment and Course
+For this course my main feedback is that I would have liked more information and teaching on the statistics we were using. I have not had any experience with statistics in school before, so the coverage of the statistical tests felt very light and incomplete to me. This hindered me when I was trying to write code because I did not understand the specifics of the data I needed to be using for said tests. It also would have been helpful to have some sort of information about other options for tests that could be used on the final project, since what we learned in class wasn't always applicable to all types of analysis. Finally, I would have liked for the readme formatting to be covered at least briefly during class.
 
 ## References
 
